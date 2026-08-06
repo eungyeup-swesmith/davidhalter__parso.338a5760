@@ -80,7 +80,7 @@ class StackNode:
 
     @property
     def nonterminal(self):
-        return self.dfa.from_rule
+        return self.dfa.from_rule[0]
 
     def __repr__(self):
         return '%s(%s, %s)' % (self.__class__.__name__, self.dfa, self.nodes)
