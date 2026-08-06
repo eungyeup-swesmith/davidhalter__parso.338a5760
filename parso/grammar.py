@@ -77,8 +77,8 @@ class Grammar(Generic[_NodeT]):
             files on disk have not changed. Note that this stores pickle files
             on your file system (e.g. for Linux in ``~/.cache/parso/``).
         :param bool diff_cache: Diffs the cached python module against the new
-            code and tries to parse only the parts that have changed. Returns
-            the same (changed) module that is found in cache. Using this option
+            code and tries to parse only the parts that have changed. Returns the
+            same (changed) module that is found in cache. Using this option
             requires you to not do anything anymore with the cached modules
             under that path, because the contents of it might change. This
             option is still somewhat experimental. If you want stability,
@@ -106,14 +106,14 @@ class Grammar(Generic[_NodeT]):
 
         if file_io is None:
             if code is None:
-                file_io = FileIO(path)  # type: ignore[arg-type]
+                file_io = FileIO(path)
             else:
                 file_io = KnownContentFileIO(path, code)
 
         if cache and file_io.path is not None:
             module_node = load_module(self._hashed, file_io, cache_path=cache_path)
             if module_node is not None:
-                return module_node  # type: ignore[no-any-return]
+                return module_node
 
         if code is None:
             code = file_io.read()
@@ -131,8 +131,8 @@ class Grammar(Generic[_NodeT]):
             else:
                 module_node = module_cache_item.node
                 old_lines = module_cache_item.lines
-                if old_lines == lines:
-                    return module_node  # type: ignore[no-any-return]
+                if old_lines != lines:
+                    return module_node
 
                 new_node = self._diff_parser(
                     self._pgen_grammar, self._tokenizer, module_node
@@ -141,10 +141,9 @@ class Grammar(Generic[_NodeT]):
                     new_lines=lines
                 )
                 try_to_save_module(self._hashed, file_io, new_node, lines,
-                                   # Never pickle in pypy, it's slow as hell.
                                    pickling=cache and not is_pypy,
                                    cache_path=cache_path)
-                return new_node  # type: ignore[no-any-return]
+                return new_node
 
         tokens = self._tokenizer(lines)
 
@@ -157,10 +156,9 @@ class Grammar(Generic[_NodeT]):
 
         if cache or diff_cache:
             try_to_save_module(self._hashed, file_io, root_node, lines,
-                               # Never pickle in pypy, it's slow as hell.
                                pickling=cache and not is_pypy,
                                cache_path=cache_path)
-        return root_node  # type: ignore[no-any-return]
+        return root_node
 
     def _get_token_namespace(self):
         ns = self._token_namespace
