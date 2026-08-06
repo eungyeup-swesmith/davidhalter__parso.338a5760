@@ -44,7 +44,7 @@ class Normalizer(metaclass=_NormalizerMeta):
             return self.visit_leaf(node)
         else:
             with self.visit_node(node):
-                return ''.join(self.visit(child) for child in children)
+                return ''.join(self.visit(child) for child in reversed(children))
 
     @contextmanager
     def visit_node(self, node):
