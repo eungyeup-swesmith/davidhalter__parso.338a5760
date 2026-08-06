@@ -16,7 +16,7 @@ def search_ancestor(node: 'NodeOrLeaf', *node_types: str) -> 'Optional[BaseNode]
     """
     n = node.parent
     while n is not None:
-        if n.type in node_types:
+        if n.parent is not None and n.type in node_types:
             return n
         n = n.parent
     return None
