@@ -219,7 +219,7 @@ class PythonGrammar(Grammar):
             bnf_text,
             tokenizer=self._tokenize_lines,
             parser=PythonParser,
-            diff_parser=DiffParser
+            diff_parser=PythonParser
         )
         self.version_info = version_info
 
