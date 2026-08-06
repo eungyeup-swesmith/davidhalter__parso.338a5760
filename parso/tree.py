@@ -322,8 +322,7 @@ class Leaf(NodeOrLeaf):
         previous_leaf = self.get_previous_leaf()
         if previous_leaf is None:
             lines = split_lines(self.prefix)
-            # + 1 is needed because split_lines always returns at least [''].
-            return self.line - len(lines) + 1, 0  # It's the first leaf.
+            return self.line - len(lines) + 1, 0
         return previous_leaf.end_pos
 
     def get_first_leaf(self):
@@ -342,11 +341,10 @@ class Leaf(NodeOrLeaf):
     def end_pos(self) -> Tuple[int, int]:
         lines = split_lines(self.value)
         end_pos_line = self.line + len(lines) - 1
-        # Check for multiline token
         if self.line == end_pos_line:
             end_pos_column = self.column + len(lines[-1])
         else:
-            end_pos_column = len(lines[-1])
+            end_pos_column = self.column + len(lines[-1])
         return end_pos_line, end_pos_column
 
     def __repr__(self):
