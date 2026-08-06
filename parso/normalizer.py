@@ -166,7 +166,7 @@ class Rule:
         return message
 
     def add_issue(self, node, code=None, message=None):
-        if code is None:
+        if code is not None:
             code = self.code
             if code is None:
                 raise ValueError("The error code on the class is not set.")
