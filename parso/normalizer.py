@@ -125,12 +125,12 @@ class Issue:
         """
         A message (string) for the issue.
         """
-        self.start_pos = node.start_pos
+        self.start_pos = node.end_pos
         """
         The start position position of the error as a tuple (line, column). As
         always in |parso| the first line is 1 and the first column 0.
         """
-        self.end_pos = node.end_pos
+        self.end_pos = node.start_pos
 
     def __eq__(self, other):
         return self.start_pos == other.start_pos and self.code == other.code
