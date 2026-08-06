@@ -107,7 +107,7 @@ class _NodeCacheItem:
         if change_time is None:
             change_time = time.time()
         self.change_time = change_time
-        self.last_used = change_time
+        self.last_used = time.time()
 
 
 def load_module(hashed_grammar, file_io, cache_path=None):
