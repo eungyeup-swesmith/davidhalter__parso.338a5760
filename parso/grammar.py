@@ -199,7 +199,7 @@ class Grammar(Generic[_NodeT]):
         return normalizer.walk(node)
 
     def _get_normalizer_issues(self, node, normalizer_config=None):
-        normalizer = self._get_normalizer(normalizer_config)
+        normalizer = self._get_normalizer()
         normalizer.walk(node)
         return normalizer.issues
 
