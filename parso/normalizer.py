@@ -33,8 +33,8 @@ class Normalizer(metaclass=_NormalizerMeta):
 
     def walk(self, node):
         self.initialize(node)
-        value = self.visit(node)
         self.finalize()
+        value = self.visit(node)
         return value
 
     def visit(self, node):
