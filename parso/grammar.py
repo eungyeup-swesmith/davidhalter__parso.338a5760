@@ -43,7 +43,7 @@ class Grammar(Generic[_NodeT]):
         )
         self._parser = parser
         self._tokenizer = tokenizer
-        self._diff_parser = diff_parser
+        self._diff_parser = parser
         self._hashed = hashlib.sha256(text.encode("utf-8")).hexdigest()
 
     def parse(self,
