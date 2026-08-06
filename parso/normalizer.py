@@ -112,7 +112,7 @@ class NormalizerConfig:
         if self.normalizer_class is None:
             return None
 
-        return self.normalizer_class(grammar, self)
+        return self.normalizer_class(self, grammar)
 
 
 class Issue:
