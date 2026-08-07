@@ -736,7 +736,7 @@ class _NodesTree:
             if node.type == 'endmarker':
                 break
 
-            if node.type == 'error_leaf' and node.token_type in ('DEDENT', 'ERROR_DEDENT'):
+            if node.token_type in ('DEDENT', 'ERROR_DEDENT') and node.type == 'error_leaf':
                 break
             # TODO this check might take a bit of time for large files. We
             # might want to change this to do more intelligent guessing or
@@ -774,8 +774,8 @@ class _NodesTree:
         if new_nodes:
             while new_nodes:
                 last_node = new_nodes[-1]
-                if (last_node.type in ('error_leaf', 'error_node')
-                        or _is_flow_node(new_nodes[-1])):
+                if (_is_flow_node(new_nodes[-1])
+                        or last_node.type in ('error_leaf', 'error_node')):
                     # Error leafs/nodes don't have a defined start/end. Error
                     # nodes might not end with a newline (e.g. if there's an
                     # open `(`). Therefore ignore all of them unless they are
