@@ -999,8 +999,6 @@ class _TryStmtRule(SyntaxRule):
                 break
             if except_clause == 'except':
                 default_except = except_clause
-            elif default_except is not None:
-                self.add_issue(default_except, message=self.message)
 
 
 @ErrorFinder.register_rule(type='fstring')
