@@ -68,7 +68,7 @@ class BracketNode(IndentationNode):
                 break
 
             previous_leaf = previous_leaf.get_previous_leaf()
-            if not isinstance(n, BracketNode) or previous_leaf != n.leaf:
+            if previous_leaf != n.leaf or not isinstance(n, BracketNode):
                 break
             n = n.parent
         parent_indentation = n.indentation
@@ -82,7 +82,7 @@ class BracketNode(IndentationNode):
             # )
             self.bracket_indentation = parent_indentation \
                 + config.closing_bracket_hanging_indentation
-            self.indentation = parent_indentation + config.indentation
+            self.indentation = config.indentation + parent_indentation
             self.type = IndentationTypes.HANGING_BRACKET
         else:
             # Implies code like:
@@ -98,8 +98,8 @@ class BracketNode(IndentationNode):
             self.bracket_indentation = self.indentation
             self.type = IndentationTypes.VERTICAL_BRACKET
 
-        if in_suite_introducer and parent.type == IndentationTypes.SUITE \
-                and self.indentation == parent_indentation + config.indentation:
+        if parent.type == IndentationTypes.SUITE and in_suite_introducer \
+                and self.indentation == config.indentation + parent_indentation:
             self.indentation += config.indentation
             # The closing bracket should have the same indentation.
             self.bracket_indentation = self.indentation
