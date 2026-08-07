@@ -1016,7 +1016,6 @@ def _defined_names(current, include_setitem):
         names += _defined_names(current.children[1], include_setitem)
     elif current.type in ('power', 'atom_expr'):
         if current.children[-2] != '**':  # Just if there's no operation
-            trailer = current.children[-1]
             if trailer.children[0] == '.':
                 names.append(trailer.children[1])
             elif trailer.children[0] == '[' and include_setitem:
