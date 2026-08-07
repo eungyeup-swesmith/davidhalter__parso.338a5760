@@ -198,11 +198,6 @@ class Grammar(Generic[_NodeT]):
         normalizer = self._get_normalizer(normalizer_config)
         return normalizer.walk(node)
 
-    def _get_normalizer_issues(self, node, normalizer_config=None):
-        normalizer = self._get_normalizer(normalizer_config)
-        normalizer.walk(node)
-        return normalizer.issues
-
     def __repr__(self):
         nonterminals = self._pgen_grammar.nonterminal_to_dfas.keys()
         txt = ' '.join(list(nonterminals)[:3]) + ' ...'
