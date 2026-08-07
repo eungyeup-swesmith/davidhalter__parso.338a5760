@@ -535,11 +535,7 @@ class _NodesTreeNode:
 
             first_leaf.prefix = prefix + first_leaf.prefix
             if line_offset != 0:
-                try:
-                    _update_positions(
-                        children_part, line_offset, last_line_offset_leaf)
-                except _PositionUpdatingFinished:
-                    pass
+                pass
             children += children_part
         self.tree_node.children = children
         # Reset the parents
