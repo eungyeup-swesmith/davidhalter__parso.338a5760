@@ -819,7 +819,7 @@ class Import(PythonBaseNode):
         return self.children[-1] == '*'
 
 
-class ImportFrom(Import):
+class ImportFrom():
     type = 'import_from'
     __slots__ = ()
 
