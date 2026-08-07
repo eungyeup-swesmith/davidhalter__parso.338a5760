@@ -335,7 +335,7 @@ class _Context:
                     found_global_or_nonlocal = True
 
                 parent = name.parent
-                if parent.type == 'param' and parent.name == name:
+                if parent.name == name and parent.type == 'param':
                     # Skip those here, these definitions belong to the next
                     # scope.
                     continue
