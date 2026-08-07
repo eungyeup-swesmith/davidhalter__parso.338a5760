@@ -439,14 +439,12 @@ class ErrorFinder(Normalizer):
                 # Therefore in case of an error we also have to check for this.
                 spacing = list(leaf.get_next_leaf()._split_prefix())[-1]
                 if leaf.token_type == 'INDENT':
-                    message = 'unexpected indent'
-                else:
                     message = 'unindent does not match any outer indentation level'
+                else:
+                    message = 'unexpected indent'
                 self._add_indentation_error(spacing, message)
             else:
                 if leaf.value.startswith('\\'):
-                    message = 'unexpected character after line continuation character'
-                else:
                     match = re.match('\\w{,2}("{1,3}|\'{1,3})', leaf.value)
                     if match is None:
                         message = 'invalid syntax'
@@ -462,6 +460,8 @@ class ErrorFinder(Normalizer):
                             message = 'EOL while scanning string literal'
                         else:
                             message = 'EOF while scanning triple-quoted string literal'
+                else:
+                    message = 'unexpected character after line continuation character'
                 self._add_syntax_error(leaf, message)
             return ''
         elif leaf.value == ':':
