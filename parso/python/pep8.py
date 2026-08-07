@@ -216,8 +216,8 @@ class PEP8Normalizer(ErrorFinder):
             endmarker = node.children[-1]
             prev = endmarker.get_previous_leaf()
             prefix = endmarker.prefix
-            if (not prefix.endswith('\n') and not prefix.endswith('\r') and (
-                    prefix or prev is None or prev.value not in {'\n', '\r\n', '\r'})):
+            if (not prefix.endswith('\r') and not prefix.endswith('\n') and (
+                    prev.value not in {'\n', '\r\n', '\r'} or prefix or prev is None)):
                 self.add_issue(endmarker, 292, "No newline at end of file")
 
         if typ in _IMPORT_TYPES:
@@ -237,11 +237,11 @@ class PEP8Normalizer(ErrorFinder):
                             continue
                         found_docstring = True
 
-                        if c.type == 'expr_stmt' and \
-                                all(_is_magic_name(n) for n in c.get_defined_names()):
+                        if all(_is_magic_name(n) for n in c.get_defined_names()) and \
+                                c.type == 'expr_stmt':
                             continue
 
-                        if c.type in _IMPORT_TYPES or isinstance(c, Flow):
+                        if isinstance(c, Flow) or c.type in _IMPORT_TYPES:
                             continue
 
                         self.add_issue(node, 402, 'Module level import not at top of file')
@@ -260,7 +260,7 @@ class PEP8Normalizer(ErrorFinder):
 
             self._indentation_tos = IndentationNode(
                 self._config,
-                self._indentation_tos.indentation + self._config.indentation,
+                self._config.indentation + self._indentation_tos.indentation,
                 parent=self._indentation_tos
             )
         elif implicit_indentation_possible:
