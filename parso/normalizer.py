@@ -37,15 +37,6 @@ class Normalizer(metaclass=_NormalizerMeta):
         self.finalize()
         return value
 
-    def visit(self, node):
-        try:
-            children = node.children
-        except AttributeError:
-            return self.visit_leaf(node)
-        else:
-            with self.visit_node(node):
-                return ''.join(self.visit(child) for child in children)
-
     @contextmanager
     def visit_node(self, node):
         self._check_type_rules(node)
